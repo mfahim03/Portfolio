@@ -21,14 +21,28 @@ function SectionIntro({ eyebrow, title, number }) {
   return <div className="section-intro"><p className="eyebrow">{eyebrow}</p><h2>{title}</h2><span className="section-number">{number}</span></div>;
 }
 
+const stackRowDetails = {
+  frontend: "Web and mobile",
+  backend: "Services and APIs",
+  databases: "Storage and queries",
+  tools: "Build, design, ship",
+  mobile: "",
+};
+
 export default async function Home() {
   const [education, experience, certifications, categories, technologies, projects, storedPortraitUrl] = await Promise.all([
     load("education"), load("work-experience"), load("certifications"), load("tech-categories"), load("tech-items"), load("projects"), loadPortrait(),
   ]);
   const portraitUrl = codeProfilePortrait || storedPortraitUrl;
   const visibleProjects = projects.map((project) => ({ ...project, image_urls: codeProjectImages[project.id] || project.image_urls || [] }));
-  const technologiesByCategory = new Map(categories.map((category) => [category.id, []]));
-  for (const item of technologies) technologiesByCategory.get(item.category_id)?.push(item);
+  const strongestSkills = technologies.filter((technology) => technology.category_id === "languages");
+  const remainingStackSkills = technologies.filter((technology) => technology.category_id !== "languages");
+  const codeStructureSkills = remainingStackSkills.filter((technology) => technology.category_id === "concepts");
+  const stackRows = categories.filter((category) => category.id !== "languages" && category.id !== "concepts").map((category) => ({
+    ...category,
+    detail: stackRowDetails[category.id] || "",
+    skills: remainingStackSkills.filter((technology) => technology.category_id === category.id),
+  }));
 
   return <>
     <header className="site-header"><div className="nav-wrap">
@@ -79,9 +93,13 @@ export default async function Home() {
       </section>
 
       <section id="stack" className="content-section stack-section">
-        <div className="page-wrap"><SectionIntro eyebrow="TOOLS & METHODS" title="My tech stack" number="03" />
-          <div className="stack-heading"><p>Tools I use to turn requirements into working software, from interface to data layer.</p><span>{technologies.length.toString().padStart(2, "0")} SKILLS</span></div>
-          <div className="stack-grid">{categories.map((category, index) => <article className="stack-group" key={category.id}><div className="stack-group-head"><span>{String(index + 1).padStart(2, "0")}</span><h3>{category.name}</h3></div><ul>{(technologiesByCategory.get(category.id) || []).map((item) => <li key={item.id}><TechIcon name={item.name} iconSlug={item.icon_slug} />{item.name}</li>)}</ul></article>)}</div>
+        <div className="page-wrap"><SectionIntro eyebrow="TOOLS & METHODS" title="My Tech Stack" number="03" />
+          <div className="stack-heading"><p>Full-stack web and mobile apps, from the interface down to the data layer.</p><span>{technologies.length.toString().padStart(2, "0")} SKILLS</span></div>
+          <div className="stack-strongest"><h3>Strongest</h3><ul>{strongestSkills.map((item) => <li key={item.id}><TechIcon name={item.name} iconSlug={item.icon_slug} />{item.name === "Microsoft SQL Server" ? "SQL Server" : item.name}</li>)}</ul></div>
+          <div className="stack-rest"><h3>Rest of the stack</h3><div className="stack-rows">{stackRows.map((row) => {
+            return <article className="stack-row" key={row.id}><div className="stack-row-label"><h4>{row.name}</h4>{row.detail && <p>{row.detail}</p>}</div><ul>{row.skills.map((item) => <li key={item.id}><TechIcon name={item.name} iconSlug={item.icon_slug} />{item.name}</li>)}</ul></article>;
+          })}</div></div>
+          {codeStructureSkills.length > 0 && <p className="stack-structure"><strong>How I structure code:</strong> {codeStructureSkills.map((item, index) => <span className="stack-structure-item" key={item.id}>{index > 0 && ", "}<TechIcon name={item.name} iconSlug={item.icon_slug} />{item.name.replace(/ Architecture$/, "")}</span>)}.</p>}
         </div>
       </section>
 
