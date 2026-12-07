@@ -82,7 +82,7 @@ return <section className="projects-deck" aria-label="Project folder">
                 {selected.website_url && <a href={selected.website_url} target="_blank" rel="noreferrer">
                     <span className="fan-site-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none">
                         <circle cx="8" cy="8" r="6.25" /><ellipse cx="8" cy="8" rx="2.75" ry="6.25" />
-                        <path d="M2 6h12M2 10h12" /></svg></span> Website</a>}
+                        <path d="M2 6h12M2 10h12" /></svg></span> Live URL</a>}
                         {selected.repo_url && <a href={selected.repo_url} target="_blank" rel="noreferrer"><TechIcon name="GitHub" /> GitHub <span aria-hidden="true"></span></a>}{selected.demo_url && <a href={selected.demo_url} target="_blank" rel="noreferrer"><DemoIcon url={selected.demo_url} /> Demo <span aria-hidden="true"></span></a>}{selected.figma_url && <a href={selected.figma_url} target="_blank" rel="noreferrer"><TechIcon name="Figma" /> Figma <span aria-hidden="true"></span></a>}</div>
             {filtered.length > 1 && <div className="fan-project-navigation"><button type="button" onClick={() => stepProject(-1)} aria-label="Previous project">←</button><button type="button" onClick={() => stepProject(1)} aria-label="Next project">→</button></div>}
         </div>
