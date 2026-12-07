@@ -99,7 +99,7 @@ export default async function Home() {
           <div className="stack-rest"><h3>Rest of the stack</h3><div className="stack-rows">{stackRows.map((row) => {
             return <article className="stack-row" key={row.id}><div className="stack-row-label"><h4>{row.name}</h4>{row.detail && <p>{row.detail}</p>}</div><ul>{row.skills.map((item) => <li key={item.id}><TechIcon name={item.name} iconSlug={item.icon_slug} />{item.name}</li>)}</ul></article>;
           })}</div></div>
-          {codeStructureSkills.length > 0 && <p className="stack-structure"><strong>How I structure code:</strong> {codeStructureSkills.map((item, index) => <span className="stack-structure-item" key={item.id}>{index > 0 && ", "}<TechIcon name={item.name} iconSlug={item.icon_slug} />{item.name.replace(/ Architecture$/, "")}</span>)}.</p>}
+          {codeStructureSkills.length > 0 && <p className="stack-structure"><strong>How I structure code:</strong> {codeStructureSkills.map((item, index) => <span className="stack-structure-item" key={item.id}>{index > 0 && ", "}{item.name.replace(/ Architecture$/, "")}</span>)}.</p>}
         </div>
       </section>
 
