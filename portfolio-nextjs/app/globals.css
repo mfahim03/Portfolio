@@ -131,7 +131,7 @@ button { color: inherit; }
 .stack-strongest { margin-bottom: 34px; }
 .stack-strongest h3, .stack-rest > h3 { margin: 0 0 14px; font-size: 14px; font-weight: 600; }
 .stack-strongest ul { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; list-style: none; }
-.stack-strongest li { min-height: 48px; padding: 10px 15px; display: inline-flex; align-items: center; gap: 9px; border: 1px solid color-mix(in srgb, var(--acid) 72%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--acid) 12%, var(--surface)); color: var(--acid); font-size: 14px; font-weight: 600; }
+.stack-strongest li { min-height: 48px; padding: 10px 15px; display: inline-flex; align-items: center; gap: 9px; border: 1px solid color-mix(in srgb, var(--acid) 72%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--acid) 12%, var(--surface)); color: var(--green); font-size: 14px; font-weight: 600; }
 .stack-strongest .tech-icon { width: 18px; height: 18px; flex-basis: 18px; }
 .stack-strongest .tech-icon img { width: 18px; height: 18px; }
 .stack-rest { margin-top: 0; }
